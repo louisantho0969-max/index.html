@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Key</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #101313;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  text-align: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  background: #1b2220;
+  padding: 30px 22px;
+  border-radius: 20px;
+  border: 1px solid #34443b;
+}
+
+h1 {
+  color: #70ff9b;
+  font-size: 32px;
+}
+
+p {
+  color: #b9c5bd;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #70ff9b;
+  color: #101313;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:disabled {
+  background: #46534b;
+  color: #aab3ac;
+  cursor: not-allowed;
+}
+
+#key {
+  font-size: 18px;
+  background: #101313;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>CREATE KEY</h1>
+
+  <p id="status">Ta clé sera disponible dans :</p>
+
+  <h2 id="timer">15</h2>
+
+  <button id="create" disabled>WAIT...</button>
+
+  <div id="result" class="hidden">
+    <p>Voici ta clé :</p>
+
+    <div id="key">free-0984-pass-3964.$</div>
+
+    <button id="copy">COPY KEY</button>
+
+    <p id="message"></p>
+  </div>
+
+</div>
+
+<script>
+let seconds = 15;
+
+const timer = document.getElementById("timer");
+const create = document.getElementById("create");
+
+const countdown = setInterval(() => {
+  seconds--;
+  timer.textContent = seconds;
+
+  if (seconds <= 0) {
+    clearInterval(countdown);
+
+    timer.textContent = "READY!";
+    create.disabled = false;
+    create.textContent = "CREATE KEY";
+
+    document.getElementById("status").textContent =
+      "Tu peux maintenant créer ta clé.";
+  }
+}, 1000);
+
+create.addEventListener("click", () => {
+  document.getElementById("result").classList.remove("hidden");
+  create.classList.add("hidden");
+  timer.classList.add("hidden");
+  document.getElementById("status").classList.add("hidden");
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const key = document.getElementById("key").textContent;
+
+  try {
+    await navigator.clipboard.writeText(key);
+    document.getElementById("message").textContent = "Clé copiée !";
+  } catch {
+    document.getElementById("message").textContent =
+      "Sélectionne et copie la clé manuellement.";
+  }
+});
+</script>
+
+</body>
+</html>
